@@ -1,43 +1,80 @@
-# Taskyard (pm_system)
+# Taskyard – Project Management System
 
-Project management system: managers create projects, tasks and accounts;
-employees see their tasks and update the status.
+A web-based project management system built with PHP, MySQL, HTML, CSS, and JavaScript.
 
-## Setup
-1. Import `schema.sql` (creates the `pm_system` database and tables).
-2. Check the database settings at the top of `config.php`.
-3. Open `install.php` once in the browser to create the first manager
-   (admin@example.com / admin123), then delete `install.php`.
-4. Open `index.php` and log in.
+Taskyard helps managers organize projects, assign tasks, manage employees, and track work progress through a simple and user-friendly dashboard.
 
-`upgrade.sql` is only for old databases that do not have the `activity_log` table yet.
+## Features
 
-## Where things are
+- **User Authentication:** Secure login and logout functionality.
+- **Role-Based Access:** Separate interfaces for managers and employees.
+- **Project Management:** Create and manage projects.
+- **Task Management:** Create, assign, and track tasks.
+- **Employee Management:** Manage employee accounts.
+- **Task Filtering:** Search and filter tasks.
+- **Activity Log:** Track important system activities.
+- **Assistant Chat:** Built-in assistant interface for managers.
 
-| File | What it does |
-|------|--------------|
-| `index.php` | Login page |
-| `logout.php` | Logs out |
-| `manager.php` | Manager pages. Tabs: dashboard, projects, tasks, employees, activity |
-| `employee.php` | Employee page ("My work") |
-| `chat_api.php` | Answers the assistant chat (managers only), returns JSON |
-| `config.php` | Session, database connection, CSRF protection, the `e()` helper |
-| `includes/header.php` | Top of every logged-in page: `<head>`, top bar, sidebar, flash message |
-| `includes/footer.php` | End of every logged-in page, scripts |
-| `includes/filter_form.php` | Search and filter bar above task tables |
-| `includes/task_query.php` | Loads tasks using the filters in the URL |
-| `includes/task_table.php` | The table of tasks |
-| `includes/activity_feed.php` | The list of activity log entries |
-| `includes/chat_widget.php` | HTML of the assistant button and panel |
-| `assets/style.css` | All styling |
-| `assets/chat.js` | Behaviour of the assistant chat |
+## Technologies Used
 
-## How a page is built
-Every page follows the same order:
-1. `require config.php`, check the user's role
-2. Handle the form (POST), then redirect
-3. Load the data from the database
-4. Set `$page_title` and `$active_tab`, include `header.php`, write the HTML, include `footer.php`
+- PHP
+- MySQL
+- HTML5
+- CSS3
+- JavaScript
 
-To print any text that came from the database or a user, always use `e()`:
-`<?= e($task['title']) ?>`
+## Project Structure
+
+```text
+pm_system/
+│
+├── README.md
+├── index.php
+├── manager.php
+├── employee.php
+├── logout.php
+├── config.php
+├── chat_api.php
+├── chat_widget.php
+├── chat.js
+├── activity_feed.php
+├── filter_form.php
+├── footer.php
+├── header.php
+├── task_query.php
+├── task_table.php
+├── schema.sql
+├── upgrade.sql
+└── style.css
+```
+
+## Installation
+
+1. Install a local PHP development environment such as XAMPP.
+2. Clone or download this repository.
+3. Place the project inside the `htdocs` directory.
+4. Create the MySQL database by importing `schema.sql`.
+5. Configure your database connection in `config.php`.
+6. Create the first manager account directly in the database.
+7. Open the project in your browser:
+
+```text
+http://localhost/pm_system/
+```
+
+## Security
+
+- Passwords should be stored using secure password hashing.
+- Database credentials should not be exposed publicly.
+- Access should be restricted according to user roles.
+- CSRF protection should be enabled for form submissions.
+
+## Author
+
+**Abdulkarim**
+
+GitHub: [@abdulkarim13](https://github.com/abdulkarim13)
+
+---
+
+*Taskyard – Organize projects. Manage tasks. Track progress.*
