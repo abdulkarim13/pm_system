@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS pm_system CHARACTER SET utf8mb4;
+USE pm_system;
+CREATE TABLE users(
+  id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL,
+  role ENUM('manager','employee') NOT NULL DEFAULT 'employee',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE projects(
+  id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(150) NOT NULL,
+  lead_id INT NOT NULL, start_date DATE NOT NULL, end_date DATE NOT NULL,
+  FOREIGN KEY(lead_id) REFERENCES users(id));
+CREATE TABLE project_members(
+  project_id INT NOT NULL, user_id INT NOT NULL, PRIMARY KEY(project_id,user_id),
+  FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE tasks(
+  id INT AUTO_INCREMENT PRIMARY KEY, project_id INT NOT NULL, title VARCHAR(200) NOT NULL,
+  assigned_to INT NOT NULL, start_date DATE NOT NULL, due_date DATE NOT NULL,
+  status ENUM('Pending','In Progress','Completed') NOT NULL DEFAULT 'Pending',
+  FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+  FOREIGN KEY(assigned_to) REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS activity_log(
+  id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, message VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE);
